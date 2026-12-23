@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="no">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Bade</title>
+<style>
+:root{--bg:#f6f5f2;--card:#fff;--fg:#1f1f1f;--mut:#6b6b6b;--acc:#1D9E75;--track:#e4e2dc}
+@media (prefers-color-scheme:dark){:root{--bg:#141414;--card:#1f1f1f;--fg:#eee;--mut:#a3a3a3;--acc:#5DCAA5;--track:#333}}
+*{box-sizing:border-box}
+body{margin:0;min-height:100svh;display:flex;align-items:center;justify-content:center;background:var(--bg);color:var(--fg);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;padding:24px}
+.card{background:var(--card);border-radius:24px;padding:40px 28px 32px;width:100%;max-width:380px;text-align:center}
+h1{font-size:26px;font-weight:600;margin:0 0 28px}
+button{width:112px;height:112px;border-radius:50%;border:0;background:var(--acc);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center}
+button:focus-visible{outline:3px solid var(--fg);outline-offset:4px}
+svg{width:46px;height:46px;fill:currentColor}
+.bar{height:6px;background:var(--track);border-radius:3px;margin:32px 0 10px;overflow:hidden;cursor:pointer}
+.bar div{height:100%;width:0;background:var(--acc)}
+.time{display:flex;justify-content:space-between;font-size:14px;color:var(--mut);font-variant-numeric:tabular-nums}
+</style>
+</head>
+<body>
+<main class="card">
+<h1>Bade</h1>
+<button id="b" aria-label="Spill av"><svg id="i" viewBox="0 0 24 24"><path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/></svg></button>
+<div class="bar" id="bar"><div id="p"></div></div>
+<div class="time"><span id="c">0:00</span><span id="d">0:25</span></div>
+<audio id="a" src="lyd.m4a" preload="metadata"></audio>
+</main>
+<script>
+const a=document.getElementById('a'),b=document.getElementById('b'),i=document.getElementById('i'),p=document.getElementById('p'),c=document.getElementById('c'),bar=document.getElementById('bar');
+const PLAY='<path d="M8 5.5v13a1 1 0 0 0 1.5.86l10.5-6.5a1 1 0 0 0 0-1.72L9.5 4.64A1 1 0 0 0 8 5.5z"/>',PAUSE='<rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/>';
+const f=s=>Math.floor(s/60)+':'+String(Math.floor(s%60)).padStart(2,'0');
+b.onclick=()=>a.paused?a.play():a.pause();
+a.onplay=()=>{i.innerHTML=PAUSE;b.setAttribute('aria-label','Pause')};
+a.onpause=a.onended=()=>{i.innerHTML=PLAY;b.setAttribute('aria-label','Spill av')};
+a.ontimeupdate=()=>{c.textContent=f(a.currentTime);if(a.duration)p.style.width=(a.currentTime/a.duration*100)+'%'};
+bar.onclick=e=>{if(a.duration){const r=bar.getBoundingClientRect();a.currentTime=(e.clientX-r.left)/r.width*a.duration}};
+</script>
+</body>
+</html>
